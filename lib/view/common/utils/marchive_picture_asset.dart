@@ -11,7 +11,7 @@ class MarchivePictureAsset extends StatelessWidget {
   Widget build(BuildContext context) {
     switch (assetType) {
       case MarchivePictureAssetType.google:
-        return SvgPicture.asset('assets/icons/logos/google.svg');
+        return SvgPicture.asset('assets/icons/google.svg');
     }
   }
 }

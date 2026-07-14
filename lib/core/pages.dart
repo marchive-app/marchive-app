@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
-import 'package:marchive/bindings/splash/search_page_binding.dart';
+import 'package:marchive/bindings/login/login_page_binding.dart';
+import 'package:marchive/bindings/search/search_page_binding.dart';
 import 'package:marchive/bindings/splash/splash_page_binding.dart';
+import 'package:marchive/view/login/login_page.dart';
 import 'package:marchive/view/search/search_page.dart';
 import 'package:marchive/view/splash/splash_page.dart';
 
@@ -13,11 +15,16 @@ List<GetPage> allPages = [
     binding: SplashPageBinding(),
     transition: Transition.noTransition,
   ),
-
   GetPage(
     name: Routes.SEARCH,
     page: () => const SearchPage(),
     binding: SearchPageBinding(),
+    transition: Transition.noTransition,
+  ),
+  GetPage(
+    name: Routes.LOGIN,
+    page: () => const LoginPage(),
+    binding: LoginPageBinding(),
     transition: Transition.noTransition,
   ),
 ];

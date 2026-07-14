@@ -1,4 +1,4 @@
-package com.example.marchive
+package com.marchive.marchive
 
 import io.flutter.embedding.android.FlutterActivity
 

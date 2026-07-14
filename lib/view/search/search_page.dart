@@ -37,6 +37,7 @@ class SearchPage extends GetView<SearchPageController> {
             Expanded(
               child: Container(color: Colors.amber, child: Text('Search page')),
             ),
+            TextButton(onPressed: controller.signOut, child: Text('로그아웃하기')),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: CupertinoTextField(

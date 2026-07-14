@@ -4,6 +4,7 @@ import 'package:marchive/core/pages.dart';
 abstract class IMarchiveRouter {
   void toSplashOffAll<T>();
   void toSearchOffAll<T>();
+  void toLoginOffAll<T>();
 }
 
 class MarchiveRouter implements IMarchiveRouter {
@@ -15,5 +16,10 @@ class MarchiveRouter implements IMarchiveRouter {
   @override
   void toSearchOffAll<T>() {
     Get.offAllNamed(Routes.SEARCH);
+  }
+
+  @override
+  void toLoginOffAll<T>() {
+    Get.offAllNamed(Routes.LOGIN);
   }
 }

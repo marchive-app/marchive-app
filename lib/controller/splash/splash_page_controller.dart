@@ -4,11 +4,14 @@ class SplashPageController extends TemplateController {
   @override
   void onReady() {
     super.onReady();
-    // Todo: 로그인
+    // Todo: 자동 로그인
     // global.setRefreshAccessToken();
     // final login = await global.refreshAccessToken();
-    // if (login) {
-    router.toSearchOffAll();
-    // }
+    final login = false;
+    if (login) {
+      router.toSearchOffAll();
+    } else {
+      router.toLoginOffAll();
+    }
   }
 }

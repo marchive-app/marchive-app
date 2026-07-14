@@ -1,0 +1,23 @@
+import 'package:get/get.dart';
+import 'package:marchive/bindings/splash/search_page_binding.dart';
+import 'package:marchive/bindings/splash/splash_page_binding.dart';
+import 'package:marchive/view/search/search_page.dart';
+import 'package:marchive/view/splash/splash_page.dart';
+
+part './routes.dart';
+
+List<GetPage> allPages = [
+  GetPage(
+    name: Routes.INITIAL,
+    page: () => const SplashPage(),
+    binding: SplashPageBinding(),
+    transition: Transition.noTransition,
+  ),
+
+  GetPage(
+    name: Routes.SEARCH,
+    page: () => const SearchPage(),
+    binding: SearchPageBinding(),
+    transition: Transition.noTransition,
+  ),
+];

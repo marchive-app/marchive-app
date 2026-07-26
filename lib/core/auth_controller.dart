@@ -44,10 +44,11 @@ class AuthController extends GetxController {
     final GoogleSignInClientAuthorization? authorization = await user
         .authorizationClient
         .authorizationForScopes(scopes);
-    // print("유저: ${user}");
     final idToken = user.authentication.idToken;
     if (idToken != null && authorization != null) {
       // Todo: _handleGetUserInfo 구현 후 아래 두줄 삭제
+      print("유저: ${user}");
+      print("id token: $idToken");
       _currentUser.value = user.email;
       _errorMessage.value = '';
 

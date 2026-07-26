@@ -15,7 +15,16 @@ class LoginPage extends GetView<LoginPageController> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
-              Expanded(child: Center(child: Text('MARCHIVE'))),
+              Expanded(
+                child: Center(
+                  child: SizedBox(
+                    width: 120,
+                    child: MarchivePictureAsset(
+                      assetType: MarchivePictureAssetType.marchiveCharacter,
+                    ),
+                  ),
+                ),
+              ),
               GestureDetector(
                 onTap: () => controller.signIn("google"),
                 child: OauthLoginButton(
@@ -44,7 +53,7 @@ class OauthLoginButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
       decoration: BoxDecoration(
         boxShadow: [BoxShadow(blurRadius: 14, color: MarchiveColorScheme.g200)],
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(100),
         border: Border.all(color: MarchiveColorScheme.g200, width: 1),
         color: MarchiveColorScheme.g0,
       ),
@@ -54,7 +63,7 @@ class OauthLoginButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             icon,
-            Text(label, style: MarchiveTextTheme.h14),
+            Text(label, style: MarchiveTextTheme.h16),
             Opacity(opacity: 0, child: icon),
           ],
         ),

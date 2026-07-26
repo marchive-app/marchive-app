@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      json_serializable|json_serializable:
+        generate_for:
+          - 'lib/model/chat/message.dart'
+      freezed:
+        options:
+          union_key: type
+          union_value_case: pascal
+        generate_for:
+          - 'lib/model/chat/message.dart'

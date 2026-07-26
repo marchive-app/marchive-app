@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-enum MarchivePictureAssetType { google }
+enum MarchivePictureAssetType { google, marchiveCharacter }
 
 class MarchivePictureAsset extends StatelessWidget {
   final MarchivePictureAssetType assetType;
@@ -12,6 +12,11 @@ class MarchivePictureAsset extends StatelessWidget {
     switch (assetType) {
       case MarchivePictureAssetType.google:
         return SvgPicture.asset('assets/icons/google.svg');
+      case MarchivePictureAssetType.marchiveCharacter:
+        return Image.asset(
+          'assets/images/marchive_character.png',
+          fit: BoxFit.cover,
+        );
     }
   }
 }

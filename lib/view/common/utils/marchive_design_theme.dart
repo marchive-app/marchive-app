@@ -17,7 +17,7 @@ extension MarchiveColorScheme on ColorScheme {
 
   static Color get g150 => const Color(0xffF1F2F7);
 
-  static Color get g100 => const Color(0xffF7F8F9);
+  static Color get g100 => const Color(0xffF9F9F9);
 
   static Color get g0 => const Color(0xFFFFFFFF);
 }
@@ -92,9 +92,16 @@ extension MarchiveTextTheme on TextTheme {
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle get b30 => _getStyle(
-    fontSize: 30,
-    lineHeight: 45,
+  static TextStyle get b28 => _getStyle(
+    fontSize: 28,
+    lineHeight: 42,
+    color: MarchiveColorScheme.g800,
+    fontWeight: FontWeight.bold,
+  );
+
+  static TextStyle get b32 => _getStyle(
+    fontSize: 32,
+    lineHeight: 48,
     color: MarchiveColorScheme.g800,
     fontWeight: FontWeight.bold,
   );
@@ -106,18 +113,38 @@ extension MarchiveTextTheme on TextTheme {
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle get h12 =>
-      _getStyle(fontSize: 12, lineHeight: 18, color: MarchiveColorScheme.g800);
+  static TextStyle get h12 => _getStyle(
+    fontSize: 12,
+    lineHeight: 18,
+    color: MarchiveColorScheme.g800,
+    fontWeight: FontWeight.w500,
+  );
 
-  static TextStyle get h14 =>
-      _getStyle(fontSize: 14, lineHeight: 21, color: MarchiveColorScheme.g800);
+  static TextStyle get h14 => _getStyle(
+    fontSize: 14,
+    lineHeight: 21,
+    color: MarchiveColorScheme.g800,
+    fontWeight: FontWeight.w500,
+  );
 
-  static TextStyle get h16 =>
-      _getStyle(fontSize: 16, lineHeight: 24, color: MarchiveColorScheme.g800);
+  static TextStyle get h16 => _getStyle(
+    fontSize: 16,
+    lineHeight: 24,
+    color: MarchiveColorScheme.g800,
+    fontWeight: FontWeight.w500,
+  );
 
-  static TextStyle get h20 =>
-      _getStyle(fontSize: 20, lineHeight: 30, color: MarchiveColorScheme.g800);
+  static TextStyle get h20 => _getStyle(
+    fontSize: 20,
+    lineHeight: 30,
+    color: MarchiveColorScheme.g800,
+    fontWeight: FontWeight.w500,
+  );
 
-  static TextStyle get h30 =>
-      _getStyle(fontSize: 30, lineHeight: 45, color: MarchiveColorScheme.g800);
+  static TextStyle get h30 => _getStyle(
+    fontSize: 30,
+    lineHeight: 45,
+    color: MarchiveColorScheme.g800,
+    fontWeight: FontWeight.w500,
+  );
 }

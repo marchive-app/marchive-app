@@ -10,10 +10,12 @@ class LoginPageController extends TemplateController {
         final result = await auth.handleSignIn();
         if (result) {
           // 로그인 성공
+          print("로그인 성공");
           router.toSearchOffAll();
         } else {
           // 로그인 실패
           // Todo: 에러 처리
+
           print('에러: 로그인 실패');
         }
       } catch (e) {

@@ -6,7 +6,7 @@ import 'package:marchive/view/login/login_page.dart';
 import 'package:marchive/view/search/search_page.dart';
 import 'package:marchive/view/splash/splash_page.dart';
 
-part './routes.dart';
+part 'routes.dart';
 
 List<GetPage> allPages = [
   GetPage(

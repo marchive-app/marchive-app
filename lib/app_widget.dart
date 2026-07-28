@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:marchive/core/global_controller.dart';
-import 'package:marchive/core/pages.dart';
+import 'package:marchive/core/pages/pages.dart';
 import 'package:marchive/view/common/utils/marchive_design_theme.dart';
 
 class AppWidget extends GetView<GlobalController> {
@@ -12,7 +12,6 @@ class AppWidget extends GetView<GlobalController> {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       // supportedLocales: const [Locale('ko')],
-      initialRoute: Routes.LOGIN,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: MarchiveColorScheme.g100,

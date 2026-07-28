@@ -1,17 +1,24 @@
+import 'package:get/get.dart';
 import 'package:marchive/core/template_controller.dart';
+import 'package:marchive/repository/user_repository.dart';
 
 class SplashPageController extends TemplateController {
+  final _userRepo = Get.find<UserRepository>();
   @override
-  void onReady() {
+  Future<void> onReady() async {
     super.onReady();
-    // Todo: 자동 로그인
-    // global.setRefreshAccessToken();
-    // final login = await global.refreshAccessToken();
-    final login = false;
-    if (login) {
-      router.toSearchOffAll();
-    } else {
-      router.toLoginOffAll();
-    }
+    // TODO: 유저 정보 가져오는걸로 변경
+    final res = await _userRepo.test();
+    // final res = await _userRepo.getUser();
+    res.fold(
+      (l) {
+        print("로그인 실패: $l");
+        router.toLoginOffAll();
+      },
+      (r) {
+        print("로그인 성공: $r");
+        router.toSearchOffAll();
+      },
+    );
   }
 }

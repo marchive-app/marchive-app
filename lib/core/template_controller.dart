@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:marchive/core/auth_controller.dart';
+import 'package:marchive/core/auth/auth_controller.dart';
 import 'package:marchive/core/global_controller.dart';
-import 'package:marchive/core/router.dart';
+import 'package:marchive/core/pages/router.dart';
 
 abstract class TemplateController extends GetxController {
   final global = Get.find<GlobalController>();

@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:marchive/core/pages.dart';
+import 'package:marchive/core/pages/pages.dart';
 
 abstract class IMarchiveRouter {
   void toSplashOffAll<T>();

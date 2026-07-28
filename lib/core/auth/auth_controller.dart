@@ -1,8 +1,14 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:marchive/config.dart';
+import 'package:marchive/core/auth/auth_repository.dart';
+import 'package:marchive/repository/core/i_connection.dart';
 
 class AuthController extends GetxController {
+  final _authRepo = Get.find<AuthRepository>();
+  final _connection = Get.find<IConnection>();
   final _currentUser = Rx<String?>(null);
   final _errorMessage = ''.obs;
 
@@ -15,7 +21,7 @@ class AuthController extends GetxController {
     signIn
         .initialize(
           // clientId: "" // IOS용,
-          serverClientId: AppConfig.googleServerClientId, // 백엔드용,
+          serverClientId: EnvironmentConfig.googleServerClientId, // 백엔드용,
         )
         .then((_) {
           signIn.authenticationEvents
@@ -46,23 +52,34 @@ class AuthController extends GetxController {
         .authorizationForScopes(scopes);
     final idToken = user.authentication.idToken;
     if (idToken != null && authorization != null) {
-      // Todo: _handleGetUserInfo 구현 후 아래 두줄 삭제
-      print("유저: ${user}");
-      print("id token: $idToken");
-      _currentUser.value = user.email;
-      _errorMessage.value = '';
-
+      log("ID Token: $idToken");
       return await _handleGetUserInfo(idToken);
     } else {
+      print("구글 로그인 실패");
       return false;
     }
   }
 
   Future<bool> _handleGetUserInfo(String idToken) async {
-    //Todo: 백엔드에서 유저 정보 확인 후 회원가입 혹은 로그인 처리
-    // _currentUser.value = user;
-    // _errorMessage.value = '';
-    return true;
+    final res = await _authRepo.signIn(idToken: idToken);
+    print("@@@@@@@@res: $res");
+    return await res.fold(
+      (l) async {
+        print(l);
+        return false;
+      },
+      (r) async {
+        final accessToken = r["accessToken"];
+        final refreshToken = r["refreshToken"];
+        log("accessToken: $accessToken");
+        log("refreshToken: $refreshToken");
+        await _connection.setNewToken(
+          accessToken: accessToken!,
+          refreshToken: refreshToken!,
+        );
+        return true;
+      },
+    );
   }
 
   Future<void> _handleAuthenticationError(Object e) async {

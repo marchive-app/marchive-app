@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:marchive/core/template_controller.dart';
 import 'package:marchive/model/chat/message.dart';
+import 'package:marchive/repository/user_repository.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SearchPageController extends TemplateController {
+  final _userRepo = Get.find<UserRepository>();
+
   TextEditingController searchController = TextEditingController();
   final messageList = <Message>[].obs;
   final demoContent = r'''
@@ -67,11 +70,25 @@ print("Hello World")
     super.onInit();
   }
 
+  // TODO: TEST 지우기
+  Future<void> test() async {
+    final res = await _userRepo.test();
+    res.fold(
+      (l) {
+        print("l: $l");
+      },
+      (r) {
+        print("리프레시 성공!");
+      },
+    );
+  }
+
   Future<void> signOut() async {
     isLoading = true;
     final result = await auth.handleSignOut();
     if (result) {
       router.toLoginOffAll();
+      // router.toSplashOffAll();
     }
     isLoading = false;
   }

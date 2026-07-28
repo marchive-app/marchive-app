@@ -28,6 +28,11 @@ class SearchPage extends GetView<SearchPageController> {
             child: Column(
               children: [
                 Expanded(child: Text("안녕하세요.")),
+                // TODO: 지우기
+                TextButton(
+                  onPressed: () => controller.test(),
+                  child: Text('리프레시 확인용'),
+                ),
                 Container(
                   decoration: BoxDecoration(
                     boxShadow: [

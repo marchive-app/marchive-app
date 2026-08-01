@@ -5,4 +5,5 @@ abstract class Routes {
   static const TEST = '/test';
   static const SEARCH = '/search';
   static const LOGIN = '/login';
+  static const SETTINGS = '/settings';
 }

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:marchive/controller/login/login_page_controller.dart';
-import 'package:marchive/view/common/utils/marchive_design_theme.dart';
-import 'package:marchive/view/common/utils/marchive_picture_asset.dart';
+import 'package:marchive/view/common/marchive_design_theme.dart';
+import 'package:marchive/view/common/marchive_picture_asset.dart';
 
 class LoginPage extends GetView<LoginPageController> {
   const LoginPage({super.key});

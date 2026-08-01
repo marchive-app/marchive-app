@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Message {
 
- int get id; MessageRole get role; List<String> get contents;
+ int get id; MessageRole get role; String get contents; List<Bookmark> get bookmarkList;
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $MessageCopyWith<Message> get copyWith => _$MessageCopyWithImpl<Message>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Message&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.contents, contents));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Message&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.contents, contents) || other.contents == contents)&&const DeepCollectionEquality().equals(other.bookmarkList, bookmarkList));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,role,const DeepCollectionEquality().hash(contents));
+int get hashCode => Object.hash(runtimeType,id,role,contents,const DeepCollectionEquality().hash(bookmarkList));
 
 @override
 String toString() {
-  return 'Message(id: $id, role: $role, contents: $contents)';
+  return 'Message(id: $id, role: $role, contents: $contents, bookmarkList: $bookmarkList)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $MessageCopyWith<$Res>  {
   factory $MessageCopyWith(Message value, $Res Function(Message) _then) = _$MessageCopyWithImpl;
 @useResult
 $Res call({
- int id, MessageRole role, List<String> contents
+ int id, MessageRole role, String contents, List<Bookmark> bookmarkList
 });
 
 
@@ -65,12 +65,13 @@ class _$MessageCopyWithImpl<$Res>
 
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? role = null,Object? contents = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? role = null,Object? contents = null,Object? bookmarkList = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as MessageRole,contents: null == contents ? _self.contents : contents // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as String,bookmarkList: null == bookmarkList ? _self.bookmarkList : bookmarkList // ignore: cast_nullable_to_non_nullable
+as List<Bookmark>,
   ));
 }
 
@@ -155,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  MessageRole role,  List<String> contents)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  MessageRole role,  String contents,  List<Bookmark> bookmarkList)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Message() when $default != null:
-return $default(_that.id,_that.role,_that.contents);case _:
+return $default(_that.id,_that.role,_that.contents,_that.bookmarkList);case _:
   return orElse();
 
 }
@@ -176,10 +177,10 @@ return $default(_that.id,_that.role,_that.contents);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  MessageRole role,  List<String> contents)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  MessageRole role,  String contents,  List<Bookmark> bookmarkList)  $default,) {final _that = this;
 switch (_that) {
 case _Message():
-return $default(_that.id,_that.role,_that.contents);case _:
+return $default(_that.id,_that.role,_that.contents,_that.bookmarkList);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +197,10 @@ return $default(_that.id,_that.role,_that.contents);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  MessageRole role,  List<String> contents)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  MessageRole role,  String contents,  List<Bookmark> bookmarkList)?  $default,) {final _that = this;
 switch (_that) {
 case _Message() when $default != null:
-return $default(_that.id,_that.role,_that.contents);case _:
+return $default(_that.id,_that.role,_that.contents,_that.bookmarkList);case _:
   return null;
 
 }
@@ -211,16 +212,17 @@ return $default(_that.id,_that.role,_that.contents);case _:
 @JsonSerializable()
 
 class _Message extends Message {
-  const _Message({required this.id, required this.role, required final  List<String> contents}): _contents = contents,super._();
+  const _Message({required this.id, required this.role, required this.contents, final  List<Bookmark> bookmarkList = const []}): _bookmarkList = bookmarkList,super._();
   factory _Message.fromJson(Map<String, dynamic> json) => _$MessageFromJson(json);
 
 @override final  int id;
 @override final  MessageRole role;
- final  List<String> _contents;
-@override List<String> get contents {
-  if (_contents is EqualUnmodifiableListView) return _contents;
+@override final  String contents;
+ final  List<Bookmark> _bookmarkList;
+@override@JsonKey() List<Bookmark> get bookmarkList {
+  if (_bookmarkList is EqualUnmodifiableListView) return _bookmarkList;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_contents);
+  return EqualUnmodifiableListView(_bookmarkList);
 }
 
 
@@ -237,16 +239,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Message&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other._contents, _contents));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Message&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.contents, contents) || other.contents == contents)&&const DeepCollectionEquality().equals(other._bookmarkList, _bookmarkList));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,role,const DeepCollectionEquality().hash(_contents));
+int get hashCode => Object.hash(runtimeType,id,role,contents,const DeepCollectionEquality().hash(_bookmarkList));
 
 @override
 String toString() {
-  return 'Message(id: $id, role: $role, contents: $contents)';
+  return 'Message(id: $id, role: $role, contents: $contents, bookmarkList: $bookmarkList)';
 }
 
 
@@ -257,7 +259,7 @@ abstract mixin class _$MessageCopyWith<$Res> implements $MessageCopyWith<$Res> {
   factory _$MessageCopyWith(_Message value, $Res Function(_Message) _then) = __$MessageCopyWithImpl;
 @override @useResult
 $Res call({
- int id, MessageRole role, List<String> contents
+ int id, MessageRole role, String contents, List<Bookmark> bookmarkList
 });
 
 
@@ -274,12 +276,13 @@ class __$MessageCopyWithImpl<$Res>
 
 /// Create a copy of Message
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? role = null,Object? contents = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? role = null,Object? contents = null,Object? bookmarkList = null,}) {
   return _then(_Message(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
-as MessageRole,contents: null == contents ? _self._contents : contents // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as MessageRole,contents: null == contents ? _self.contents : contents // ignore: cast_nullable_to_non_nullable
+as String,bookmarkList: null == bookmarkList ? _self._bookmarkList : bookmarkList // ignore: cast_nullable_to_non_nullable
+as List<Bookmark>,
   ));
 }
 

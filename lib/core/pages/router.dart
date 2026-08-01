@@ -5,6 +5,7 @@ abstract class IMarchiveRouter {
   void toSplashOffAll<T>();
   void toSearchOffAll<T>();
   void toLoginOffAll<T>();
+  void toSettings<T>();
 }
 
 class MarchiveRouter implements IMarchiveRouter {
@@ -21,5 +22,10 @@ class MarchiveRouter implements IMarchiveRouter {
   @override
   void toLoginOffAll<T>() {
     Get.offAllNamed(Routes.LOGIN);
+  }
+
+  @override
+  void toSettings<T>() {
+    Get.toNamed(Routes.SETTINGS);
   }
 }

@@ -15,7 +15,7 @@ void main() async {
       statusBarIconBrightness:
           Brightness.dark, // 상단 아이콘 색상 (dark: 검은색, light: 흰색)
       // [하단 안드로이드 시스템 네비게이션 바 설정]
-      systemNavigationBarColor: Colors.white, // 하단 바 배경색 (예: 흰색)
+      systemNavigationBarColor: Colors.transparent, // 하단 바 배경색 (예: 흰색)
       systemNavigationBarIconBrightness:
           Brightness.dark, // 하단 바 아이콘 색상 (dark: 검은색)
       systemNavigationBarDividerColor:

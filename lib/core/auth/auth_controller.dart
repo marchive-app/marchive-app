@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:marchive/config.dart';
@@ -9,10 +7,6 @@ import 'package:marchive/repository/core/i_connection.dart';
 class AuthController extends GetxController {
   final _authRepo = Get.find<AuthRepository>();
   final _connection = Get.find<IConnection>();
-  final _currentUser = Rx<String?>(null);
-  final _errorMessage = ''.obs;
-
-  String? get currentUser => _currentUser.value;
 
   @override
   Future<void> onInit() async {
@@ -20,8 +14,8 @@ class AuthController extends GetxController {
     final GoogleSignIn signIn = GoogleSignIn.instance;
     signIn
         .initialize(
-          // clientId: "" // IOS용,
-          serverClientId: EnvironmentConfig.googleServerClientId, // 백엔드용,
+          // clientId: "" // IOS용
+          serverClientId: EnvironmentConfig.googleServerClientId, // 백엔드용
         )
         .then((_) {
           signIn.authenticationEvents
@@ -52,17 +46,14 @@ class AuthController extends GetxController {
         .authorizationForScopes(scopes);
     final idToken = user.authentication.idToken;
     if (idToken != null && authorization != null) {
-      log("ID Token: $idToken");
       return await _handleGetUserInfo(idToken);
     } else {
-      print("구글 로그인 실패");
       return false;
     }
   }
 
   Future<bool> _handleGetUserInfo(String idToken) async {
     final res = await _authRepo.signIn(idToken: idToken);
-    print("@@@@@@@@res: $res");
     return await res.fold(
       (l) async {
         print(l);
@@ -71,8 +62,6 @@ class AuthController extends GetxController {
       (r) async {
         final accessToken = r["accessToken"];
         final refreshToken = r["refreshToken"];
-        log("accessToken: $accessToken");
-        log("refreshToken: $refreshToken");
         await _connection.setNewToken(
           accessToken: accessToken!,
           refreshToken: refreshToken!,
@@ -83,10 +72,7 @@ class AuthController extends GetxController {
   }
 
   Future<void> _handleAuthenticationError(Object e) async {
-    _currentUser.value = null;
-    _errorMessage.value = e is GoogleSignInException
-        ? e.toString()
-        : 'Unknown error: $e';
+    print("auth error: $e");
   }
 
   Future<bool> handleSignOut() async {

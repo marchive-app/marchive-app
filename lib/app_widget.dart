@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:marchive/core/global_controller.dart';
 import 'package:marchive/core/pages/pages.dart';
-import 'package:marchive/view/common/utils/marchive_design_theme.dart';
+import 'package:marchive/view/common/marchive_design_theme.dart';
 
 class AppWidget extends GetView<GlobalController> {
   const AppWidget({super.key});
